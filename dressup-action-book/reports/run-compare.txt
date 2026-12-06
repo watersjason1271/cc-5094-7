@@ -1,0 +1,9 @@
+[compare] SVG -> /workspace/dressup-action-book/reports/compare-overlay.svg
+[compare] JSON -> /workspace/dressup-action-book/reports/compare-report.json
+[compare] 遮盖率 A=1.0 B=0.421
+[compare] 标记差异:
+    {'type': 'cover', 'piece': 'sleeve.R', 'removed': [49.83, -1.25]}
+    {'type': 'crossing', 'piece': 'sleeve.R', 'added': [52.75, -9.62]}
+    {'type': 'crossing', 'piece': 'sleeve.R', 'added': [41.79, -5.05]}
+    {'type': 'crossing', 'piece': 'sleeve.R', 'added': [56.93, 4.19]}
+    {'type': 'crossing', 'piece': 'sleeve.R', 'added': [48.73, 7.61]}

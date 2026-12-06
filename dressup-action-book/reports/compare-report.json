@@ -1,0 +1,360 @@
+{
+  "mode": "compare",
+  "A": "data/samples/book-backpack-robe.json",
+  "B": "data/samples/book-case-narrow-cuff.json",
+  "A_summary": {
+    "costume": "robe-pack-wide",
+    "action": "walk",
+    "frame": 2,
+    "markerCount": 6,
+    "markers": [
+      {
+        "type": "pivot",
+        "piece": "sleeve.L",
+        "target": "shoulder.L",
+        "point": [
+          -20.8,
+          -74.22
+        ],
+        "ratio": null,
+        "delta": null
+      },
+      {
+        "type": "anchor",
+        "piece": "robe-bodice",
+        "target": "chest",
+        "point": [
+          5.13,
+          -72.31
+        ],
+        "ratio": null,
+        "delta": null
+      },
+      {
+        "type": "pivot",
+        "piece": "sleeve.R",
+        "target": "shoulder.R",
+        "point": [
+          31.06,
+          -70.41
+        ],
+        "ratio": null,
+        "delta": null
+      },
+      {
+        "type": "anchor",
+        "piece": "robe-front-panel",
+        "target": "waist",
+        "point": [
+          1.03,
+          -16.46
+        ],
+        "ratio": null,
+        "delta": null
+      },
+      {
+        "type": "anchor",
+        "piece": "robe-skirt",
+        "target": "pelvis",
+        "point": [
+          0.0,
+          -2.5
+        ],
+        "ratio": null,
+        "delta": null
+      },
+      {
+        "type": "cover",
+        "piece": "sleeve.R",
+        "target": "prop.bell",
+        "point": [
+          49.83,
+          -1.25
+        ],
+        "ratio": 1.0,
+        "delta": null
+      }
+    ],
+    "coverEvents": [
+      {
+        "pieceId": "sleeve.R",
+        "costumeId": "robe-pack-wide",
+        "band": "sleeve-prop",
+        "propId": "bell",
+        "ratio": 1.0,
+        "point": [
+          49.83,
+          -1.25
+        ],
+        "insideCount": 19,
+        "sampleCount": 19,
+        "depth": 19.89
+      }
+    ],
+    "crossingCount": 64,
+    "exceptions": [],
+    "cueActive": false
+  },
+  "B_summary": {
+    "costume": "robe-pack-wide",
+    "action": "walk",
+    "frame": 2,
+    "markerCount": 9,
+    "markers": [
+      {
+        "type": "pivot",
+        "piece": "sleeve.L",
+        "target": "shoulder.L",
+        "point": [
+          -20.8,
+          -74.22
+        ],
+        "ratio": null,
+        "delta": null
+      },
+      {
+        "type": "anchor",
+        "piece": "robe-bodice",
+        "target": "chest",
+        "point": [
+          5.13,
+          -72.31
+        ],
+        "ratio": null,
+        "delta": null
+      },
+      {
+        "type": "pivot",
+        "piece": "sleeve.R",
+        "target": "shoulder.R",
+        "point": [
+          31.06,
+          -70.41
+        ],
+        "ratio": null,
+        "delta": null
+      },
+      {
+        "type": "anchor",
+        "piece": "robe-front-panel",
+        "target": "waist",
+        "point": [
+          1.03,
+          -16.46
+        ],
+        "ratio": null,
+        "delta": null
+      },
+      {
+        "type": "crossing",
+        "piece": "sleeve.R",
+        "target": null,
+        "point": [
+          52.75,
+          -9.62
+        ],
+        "ratio": null,
+        "delta": null
+      },
+      {
+        "type": "crossing",
+        "piece": "sleeve.R",
+        "target": null,
+        "point": [
+          41.79,
+          -5.05
+        ],
+        "ratio": null,
+        "delta": null
+      },
+      {
+        "type": "anchor",
+        "piece": "robe-skirt",
+        "target": "pelvis",
+        "point": [
+          0.0,
+          -2.5
+        ],
+        "ratio": null,
+        "delta": null
+      },
+      {
+        "type": "crossing",
+        "piece": "sleeve.R",
+        "target": null,
+        "point": [
+          56.93,
+          4.19
+        ],
+        "ratio": null,
+        "delta": null
+      },
+      {
+        "type": "crossing",
+        "piece": "sleeve.R",
+        "target": null,
+        "point": [
+          48.73,
+          7.61
+        ],
+        "ratio": null,
+        "delta": null
+      }
+    ],
+    "coverEvents": [
+      {
+        "pieceId": "sleeve.R",
+        "costumeId": "robe-pack-wide",
+        "band": "sleeve-prop",
+        "propId": "bell",
+        "ratio": 0.421,
+        "point": [
+          49.83,
+          -1.25
+        ],
+        "insideCount": 8,
+        "sampleCount": 19,
+        "depth": 5.97
+      }
+    ],
+    "crossingCount": 84,
+    "exceptions": [],
+    "cueActive": false
+  },
+  "diff": {
+    "coverRatioA": 1.0,
+    "coverRatioB": 0.421,
+    "markerCountA": 6,
+    "markerCountB": 9,
+    "markerChanges": [
+      {
+        "type": "cover",
+        "piece": "sleeve.R",
+        "removed": [
+          49.83,
+          -1.25
+        ]
+      },
+      {
+        "type": "crossing",
+        "piece": "sleeve.R",
+        "added": [
+          52.75,
+          -9.62
+        ]
+      },
+      {
+        "type": "crossing",
+        "piece": "sleeve.R",
+        "added": [
+          41.79,
+          -5.05
+        ]
+      },
+      {
+        "type": "crossing",
+        "piece": "sleeve.R",
+        "added": [
+          56.93,
+          4.19
+        ]
+      },
+      {
+        "type": "crossing",
+        "piece": "sleeve.R",
+        "added": [
+          48.73,
+          7.61
+        ]
+      }
+    ]
+  },
+  "A_checks": [
+    {
+      "id": "gait-loop-align",
+      "title": "步态首尾对位（walk 第0格 vs 第8对位格）",
+      "pass": true,
+      "severity": "hard",
+      "detail": "最大关节位移 0.0 px，阈值 2.0；各关节 {'pelvis': 0.0, 'chest': 0.0, 'neck': 0.0, 'head': 0.0, 'shoulder.L': 0.0, 'shoulder.R': 0.0, 'elbow.L': 0.0, 'elbow.R': 0.0, 'wrist.L': 0.0, 'wrist.R': 0.0, 'handCenter.L': 0.0, 'handCenter.R': 0.0, 'handTip.L': 0.0, 'handTip.R': 0.0, 'hip.L': 0.0, 'hip.R': 0.0, 'knee.L': 0.0, 'knee.R': 0.0, 'ankle.L': 0.0, 'ankle.R': 0.0, 'toe.L': 0.0, 'toe.R': 0.0, 'waist': 0.0}"
+    },
+    {
+      "id": "shoulder-pivot-recheck",
+      "title": "宽/窄/短袖换装后重查肩部旋转中心",
+      "pass": true,
+      "severity": "hard",
+      "detail": "共 48 个袖片-帧组合，袖根原点与肩关节最大偏差 0.0 px，阈值 0.5"
+    },
+    {
+      "id": "wide-sleeve-cover",
+      "title": "宽袖遮住手中配件（walk 第2格 · R 袖 vs 铜铃）",
+      "pass": true,
+      "severity": "hard",
+      "detail": "最大遮盖采样率 100%，阈值 60%；结论：同一姿势跨服装可复用"
+    },
+    {
+      "id": "narrow-sleeve-reveal",
+      "title": "窄袖不遮配件（同一 walk 帧）",
+      "pass": true,
+      "severity": "hard",
+      "detail": "最大遮盖采样率 32%，上限 50%"
+    },
+    {
+      "id": "handoff-contact",
+      "title": "新镜头道具过手接点（handoff 第3格）",
+      "pass": true,
+      "severity": "hard",
+      "detail": "包裹中心到最近交接手中心 1.45 px，阈值 12.0；腕针与手腕重合偏差 0.00 px；cloak 评审状态=confirmed"
+    },
+    {
+      "id": "old-shot-contact",
+      "title": "旧镜头道具接点回归（handoff-old v1）",
+      "pass": true,
+      "severity": "hard",
+      "detail": "旧腕轨下包裹到交接手中心 2.22 px，阈值 12.0"
+    }
+  ],
+  "B_checks": [
+    {
+      "id": "gait-loop-align",
+      "title": "步态首尾对位（walk 第0格 vs 第8对位格）",
+      "pass": true,
+      "severity": "hard",
+      "detail": "最大关节位移 0.0 px，阈值 2.0；各关节 {'pelvis': 0.0, 'chest': 0.0, 'neck': 0.0, 'head': 0.0, 'shoulder.L': 0.0, 'shoulder.R': 0.0, 'elbow.L': 0.0, 'elbow.R': 0.0, 'wrist.L': 0.0, 'wrist.R': 0.0, 'handCenter.L': 0.0, 'handCenter.R': 0.0, 'handTip.L': 0.0, 'handTip.R': 0.0, 'hip.L': 0.0, 'hip.R': 0.0, 'knee.L': 0.0, 'knee.R': 0.0, 'ankle.L': 0.0, 'ankle.R': 0.0, 'toe.L': 0.0, 'toe.R': 0.0, 'waist': 0.0}"
+    },
+    {
+      "id": "shoulder-pivot-recheck",
+      "title": "宽/窄/短袖换装后重查肩部旋转中心",
+      "pass": true,
+      "severity": "hard",
+      "detail": "共 48 个袖片-帧组合，袖根原点与肩关节最大偏差 0.0 px，阈值 0.5"
+    },
+    {
+      "id": "wide-sleeve-cover",
+      "title": "宽袖遮住手中配件（walk 第2格 · R 袖 vs 铜铃）",
+      "pass": false,
+      "severity": "hard",
+      "detail": "最大遮盖采样率 42%，阈值 60%；结论：同一姿势跨服装可复用"
+    },
+    {
+      "id": "narrow-sleeve-reveal",
+      "title": "窄袖不遮配件（同一 walk 帧）",
+      "pass": true,
+      "severity": "hard",
+      "detail": "最大遮盖采样率 32%，上限 50%"
+    },
+    {
+      "id": "handoff-contact",
+      "title": "新镜头道具过手接点（handoff 第3格）",
+      "pass": true,
+      "severity": "hard",
+      "detail": "包裹中心到最近交接手中心 1.45 px，阈值 12.0；腕针与手腕重合偏差 0.00 px；cloak 评审状态=confirmed"
+    },
+    {
+      "id": "old-shot-contact",
+      "title": "旧镜头道具接点回归（handoff-old v1）",
+      "pass": true,
+      "severity": "hard",
+      "detail": "旧腕轨下包裹到交接手中心 2.22 px，阈值 12.0"
+    }
+  ]
+}

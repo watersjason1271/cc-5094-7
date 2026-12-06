@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="120" height="120" viewBox="0 0 120 120">
+  <defs>
+    <pattern id="grain" width="24" height="24" patternUnits="userSpaceOnUse">
+      <circle cx="3" cy="4" r="0.9" fill="#b9a378" opacity="0.5"/>
+      <circle cx="15" cy="9" r="0.7" fill="#c9b489" opacity="0.55"/>
+      <circle cx="9" cy="18" r="0.8" fill="#b9a378" opacity="0.45"/>
+      <circle cx="21" cy="20" r="0.6" fill="#c9b489" opacity="0.5"/>
+      <path d="M0 12 H24" stroke="#d8c9ad" stroke-width="0.5" opacity="0.35"/>
+    </pattern>
+  </defs>
+  <rect width="120" height="120" fill="url(#grain)"/>
+</svg>

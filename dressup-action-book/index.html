@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect width='48' height='48' rx='10' fill='%23fbf6ea'/%3E%3Cpath d='M24 7c-5 0-9 3.4-9 8v3h18v-3c0-4.6-4-8-9-8z' fill='%23e7d9b8'/%3E%3Cpath d='M15 18h18l3 23H12l3-23z' fill='%238fa3b2' stroke='%2333291f' stroke-width='1.6' stroke-linejoin='round'/%3E%3Crect x='17' y='24' width='14' height='10' rx='2' fill='%238a5a3b' stroke='%23f4ecd8' stroke-width='1.4'/%3E%3C/svg%3E">
+<title>换装动作册 · 背包与长袍</title>
+<link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <div class="brand-mark" aria-hidden="true">
+      <svg viewBox="0 0 48 48" width="30" height="30">
+        <path d="M24 7c-5 0-9 3.4-9 8v3h18v-3c0-4.6-4-8-9-8z" fill="#e7d9b8"/>
+        <path d="M15 18h18l3 23H12l3-23z" fill="#8fa3b2" stroke="#f4ecd8" stroke-width="1.6" stroke-linejoin="round"/>
+        <path d="M24 19v21" stroke="#e7d9b8" stroke-width="1.6"/>
+        <rect x="17" y="24" width="14" height="10" rx="2" fill="#8a5a3b" stroke="#f4ecd8" stroke-width="1.4"/>
+      </svg>
+    </div>
+    <div class="brand-text">
+      <h1>换装动作册 <span class="brand-sub">Costume Change Action Book</span></h1>
+      <p class="brand-desc">背包与长袍角色 pack-robe-01 ｜ 同一动作库授权两套服装 ｜ 姿势 × 衣装正交组合</p>
+    </div>
+  </div>
+  <div class="top-actions">
+    <span class="rev-badge" id="revBadge" title="动作库修订版本">动作库 r2</span>
+    <button class="btn" id="btnLoadJson" type="button">载入输入 JSON</button>
+    <button class="btn" id="btnExportDoc" type="button">导出当前册</button>
+    <input type="file" id="fileInput" accept=".json,application/json" hidden>
+  </div>
+</header>
+
+<div class="page">
+  <section class="workbench">
+    <div class="editor-card card">
+      <div class="editor-top">
+        <div class="now-title">
+          <h2 id="stageTitle">背包长袍 · 宽袖</h2>
+          <p class="combo-line" id="comboLine">walk 步态循环 · 第 2 格</p>
+        </div>
+        <div class="editor-opts">
+          <label class="switch"><input type="checkbox" id="chkDesigned" checked> 显示设计内交叠</label>
+          <label class="switch"><input type="checkbox" id="chkAutoCue" checked> 过手格自动换袍</label>
+        </div>
+      </div>
+
+      <div class="stage-grid">
+        <figure class="stage">
+          <figcaption><span class="dot dot-actual"></span>实际绘制结果 <em>纸偶合成 · 遮盖带判定排序</em></figcaption>
+          <div class="canvas-frame paper" id="wrapActual">
+            <canvas id="canvasActual" aria-label="角色实际绘制结果"></canvas>
+            <div class="stage-badge" id="badgeActual"></div>
+          </div>
+        </figure>
+        <figure class="stage">
+          <figcaption><span class="dot dot-overlay"></span>服装穿插位置 <em>几何参照 · 事件标记</em></figcaption>
+          <div class="canvas-frame paper" id="wrapOverlay">
+            <canvas id="canvasOverlay" aria-label="服装穿插位置叠图"></canvas>
+            <div class="legend" id="legend">
+              <span><i style="background:#2f8f6b"></i>接点</span>
+              <span><i style="background:#7a4fb5"></i>肩旋转中心</span>
+              <span><i style="background:#2f6fd0"></i>遮盖</span>
+              <span><i style="background:#d2452c"></i>穿插冲突</span>
+              <span><i style="background:#c98a2e"></i>旧探针</span>
+            </div>
+          </div>
+        </figure>
+      </div>
+
+      <div class="transport">
+        <div class="action-tabs" id="actionTabs" role="tablist" aria-label="动作页"></div>
+        <div class="transport-row">
+          <button class="btn icon" id="btnPrev" type="button" title="上一格">‹</button>
+          <button class="btn btn-primary" id="btnPlay" type="button">▶ 播放</button>
+          <button class="btn icon" id="btnNext" type="button" title="下一格">›</button>
+          <input type="range" id="frameSlider" min="0" max="8" step="1" value="2" aria-label="帧位置">
+          <span class="frame-readout" id="frameReadout">第 2 / 8 格</span>
+          <button class="btn btn-cue" id="btnCuePlay" type="button">✦ 播放换袍 cue</button>
+        </div>
+        <div class="strip-scroll">
+          <div class="frame-strip" id="frameStrip"></div>
+        </div>
+      </div>
+    </div>
+
+    <aside class="sidebar card">
+      <nav class="side-tabs" id="sideTabs">
+        <button type="button" data-tab="outfits" class="active">衣装</button>
+        <button type="button" data-tab="conflict">冲突处置</button>
+        <button type="button" data-tab="inspector">逐格检查</button>
+        <button type="button" data-tab="resources">资源记录</button>
+        <button type="button" data-tab="checks">校验报告</button>
+      </nav>
+      <div class="side-panels">
+        <section class="side-panel active" data-panel="outfits">
+          <div class="outfit-list" id="outfitList"></div>
+          <div class="test-card">
+            <h3>专项测试 · 宽袖遮住手中配件</h3>
+            <p id="wideTestDetail">正在计算…</p>
+            <button class="btn btn-primary block" id="btnJumpWide" type="button">跳到 walk 第 2 格复核</button>
+            <p class="conclusion" id="wideConclusion"></p>
+          </div>
+        </section>
+
+        <section class="side-panel" data-panel="conflict">
+          <div id="reviewList" class="review-list"></div>
+          <div class="conflict-actions">
+            <button class="btn block" id="btnCheckOldContact" type="button">验证旧镜头道具接点（handoff-old v1 · 第2格）</button>
+            <button class="btn block" id="btnCheckNewCue" type="button">新镜头衣片翻面（handoff · 第3格）</button>
+          </div>
+        </section>
+
+        <section class="side-panel" data-panel="inspector">
+          <div class="inspector-meta" id="inspectorMeta"></div>
+          <div class="table-scroll">
+            <table class="audit-table">
+              <thead>
+                <tr><th style="width:21%">资源 / 类别</th><th style="width:33%">动作轨道 · 本格值</th><th style="width:18%">绑定</th><th style="width:16%">绘制层 · 遮挡带</th><th style="width:12%">状态</th></tr>
+              </thead>
+              <tbody id="auditBody"></tbody>
+            </table>
+          </div>
+          <p class="hint">逐格审计由 <code>js/core.js</code> 与 <code>tools/reference_check.py</code> 按同一套几何契约生成；拖动时间轴或点击帧页即可换格。</p>
+        </section>
+
+        <section class="side-panel" data-panel="resources">
+          <h3>正交资源组合（衣装 × 动作，点击单元格跳转）</h3>
+          <div class="matrix-wrap"><table class="matrix" id="matrixTable"></table></div>
+          <h3>缺图回退</h3>
+          <ul class="asset-list" id="assetList"></ul>
+          <h3>绑定例外</h3>
+          <ul class="exception-list" id="exceptionList"></ul>
+          <h3>事件日志</h3>
+          <ul class="log-list" id="eventLog"></ul>
+        </section>
+
+        <section class="side-panel" data-panel="checks">
+          <div class="checks-actions">
+            <button class="btn btn-primary" id="btnRunChecks" type="button">重新运行验收</button>
+            <button class="btn" id="btnExportReport" type="button">导出校验报告</button>
+          </div>
+          <ul class="check-list" id="checkList"></ul>
+          <div class="cli-hint">
+            <code>python3 -I tools/reference_check.py</code><br>
+            <code>node tests/run_core_checks.js</code>
+          </div>
+        </section>
+      </div>
+    </aside>
+  </section>
+
+  <section class="compare-card card">
+    <div class="compare-head">
+      <div class="compare-intro">
+        <h2>单输入并排对照 · 只改一处袖口</h2>
+        <p>左侧 A 为随书样例 <code>book-backpack-robe.json</code>；右侧 B 仅把背包长袍宽袖 <code>sleeveSpec.cuffHalf</code> 从 <b id="cuffAVal">20</b> 改为 <b id="cuffBVal">6</b>，也可拖动滑块连续试另一种情况。两图均为 walk 第 2 格的服装穿插叠图。</p>
+      </div>
+      <div class="compare-controls">
+        <label class="slider-field">cuffHalf
+          <input type="range" id="cuffSlider" min="6" max="24" step="1" value="6">
+          <span id="cuffSliderVal">6</span>
+        </label>
+        <button class="btn" id="btnCuffA" type="button">恢复 A = 20</button>
+        <button class="btn btn-primary" id="btnCuffB" type="button">用随书副本 B = 6</button>
+        <button class="btn" id="btnExportExperiment" type="button">导出实验 JSON</button>
+      </div>
+    </div>
+    <div class="compare-grid">
+      <figure class="stage compare-stage">
+        <figcaption>A · 标准输入（cuffHalf = <span id="capCuffA">20</span>）<span class="stat" id="statA"></span></figcaption>
+        <div class="canvas-frame paper compare-frame"><canvas id="canvasCompareA"></canvas></div>
+      </figure>
+      <figure class="stage compare-stage">
+        <figcaption>B · 单输入改动（cuffHalf = <span id="capCuffB">6</span>）<span class="stat" id="statB"></span></figcaption>
+        <div class="canvas-frame paper compare-frame"><canvas id="canvasCompareB"></canvas></div>
+      </figure>
+    </div>
+    <div class="compare-diff" id="compareDiff"></div>
+    <p class="hint">随书输入副本：<code>data/samples/book-case-narrow-cuff.json</code>（与 A 仅一个叶子不同）。点右上角「载入输入 JSON」可打开你自己的副本，主编辑器会立即按同一契约重新分析。</p>
+  </section>
+
+  <footer class="footer">
+    <span>换装动作册 dressup-action-book · 纯 HTML/CSS/JS，无构建步骤，可直接双击 index.html 经 file:// 打开</span>
+    <span id="footerSummary"></span>
+  </footer>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="js/data-bundle.js"></script>
+<script src="js/core.js"></script>
+<script src="js/render.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

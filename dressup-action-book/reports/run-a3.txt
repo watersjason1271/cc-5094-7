@@ -1,0 +1,44 @@
+========================================================================
+换装动作册 · 服装穿插位置参照校验
+输入副本: /workspace/dressup-action-book/data/samples/book-backpack-robe.json
+========================================================================
+[✅ PASS    ] 步态首尾对位（walk 第0格 vs 第8对位格）
+           最大关节位移 0.0 px，阈值 2.0；各关节 {'pelvis': 0.0, 'chest': 0.0, 'neck': 0.0, 'head': 0.0, 'shoulder.L': 0.0, 'shoulder.R': 0.0, 'elbow.L': 0.0, 'elbow.R': 0.0, 'wrist.L': 0.0, 'wrist.R': 0.0, 'handCenter.L': 0.0, 'handCenter.R': 0.0, 'handTip.L': 0.0, 'handTip.R': 0.0, 'hip.L': 0.0, 'hip.R': 0.0, 'knee.L': 0.0, 'knee.R': 0.0, 'ankle.L': 0.0, 'ankle.R': 0.0, 'toe.L': 0.0, 'toe.R': 0.0, 'waist': 0.0}
+[✅ PASS    ] 宽/窄/短袖换装后重查肩部旋转中心
+           共 48 个袖片-帧组合，袖根原点与肩关节最大偏差 0.0 px，阈值 0.5
+[✅ PASS    ] 宽袖遮住手中配件（walk 第2格 · R 袖 vs 铜铃）
+           最大遮盖采样率 100%，阈值 60%；结论：同一姿势跨服装可复用
+[✅ PASS    ] 窄袖不遮配件（同一 walk 帧）
+           最大遮盖采样率 32%，上限 50%
+[✅ PASS    ] 新镜头道具过手接点（handoff 第3格）
+           包裹中心到最近交接手中心 1.45 px，阈值 12.0；腕针与手腕重合偏差 0.00 px；cloak 评审状态=confirmed
+[✅ PASS    ] 旧镜头道具接点回归（handoff-old v1）
+           旧腕轨下包裹到交接手中心 2.22 px，阈值 12.0
+[✅ CONFLICT] 记录绑定例外：短袖接点探针引用旧腕位
+           旧探针 [12.0, -44.0] vs 新腕位 [12.27, -53.58]，Δ=9.58 px （容差 6.0）；冲突面板待动画师重绑
+[✅ ASSET   ] 缺图回退登记（可选贴图缺失 → 矢量纸偶绘制）
+           paper-grain:存在；robe-weave:缺失→回退矢量
+------------------------------------------------------------------------
+正交资源组合矩阵（姿势 × 衣装）:
+  robe-pack-wide     × walk         cover-verified         markers=6   cover=1.0
+  robe-pack-wide     × handoff      geometry-ok            markers=7   cover=1.0
+  robe-pack-wide     × handoff-old  archived-contact-ok    markers=7   cover=1.0
+  robe-pack-narrow   × walk         reusable-same-frames   markers=7   cover=0.316
+  robe-pack-narrow   × handoff      geometry-ok            markers=9   cover=0.238
+  robe-pack-narrow   × handoff-old  archived-contact-ok    markers=9   cover=0.238
+  cloak-wrist-pin    × walk         geometry-ok            markers=8   cover=0.368
+  cloak-wrist-pin    × handoff      confirmed              markers=11  cover=0.619
+  cloak-wrist-pin    × handoff-old  archived-contact-ok    markers=13  cover=0.667
+  tee-short          × walk         geometry-ok            markers=3   cover=0
+  tee-short          × handoff      needs-adjust           markers=4   cover=0
+  tee-short          × handoff-old  archived-contact-ok    markers=3   cover=0
+------------------------------------------------------------------------
+关键格穿插摘要:
+  robe-pack-wide:walk:2              markers=6   {'pivot': 2, 'anchor': 3, 'cover': 1} crossings=64
+  robe-pack-narrow:walk:2            markers=7   {'pivot': 2, 'anchor': 3, 'crossing': 2} crossings=70
+  cloak-wrist-pin:handoff:3          markers=11  {'crossing': 6, 'anchor': 4, 'cover': 1} crossings=50
+  robe-pack-wide:handoff:3           markers=7   {'pivot': 2, 'anchor': 3, 'cover': 2} crossings=99
+  cloak-wrist-pin:handoff-old:2      markers=13  {'crossing': 8, 'cover': 1, 'anchor': 4} crossings=52
+========================================================================
+[report] JSON -> /workspace/dressup-action-book/reports/reference-report.json
+[report] SVG  -> /workspace/dressup-action-book/reports/reference-overlay.svg

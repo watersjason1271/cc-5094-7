@@ -1,0 +1,1535 @@
+{
+  "doc": "/workspace/dressup-action-book/data/samples/book-backpack-robe.json",
+  "checks": {
+    "results": [
+      {
+        "id": "gait-loop-align",
+        "title": "步态首尾对位（walk 第0格 vs 第8对位格）",
+        "pass": true,
+        "severity": "hard",
+        "detail": "最大关节位移 0.0 px，阈值 2.0；各关节 {'pelvis': 0.0, 'chest': 0.0, 'neck': 0.0, 'head': 0.0, 'shoulder.L': 0.0, 'shoulder.R': 0.0, 'elbow.L': 0.0, 'elbow.R': 0.0, 'wrist.L': 0.0, 'wrist.R': 0.0, 'handCenter.L': 0.0, 'handCenter.R': 0.0, 'handTip.L': 0.0, 'handTip.R': 0.0, 'hip.L': 0.0, 'hip.R': 0.0, 'knee.L': 0.0, 'knee.R': 0.0, 'ankle.L': 0.0, 'ankle.R': 0.0, 'toe.L': 0.0, 'toe.R': 0.0, 'waist': 0.0}"
+      },
+      {
+        "id": "shoulder-pivot-recheck",
+        "title": "宽/窄/短袖换装后重查肩部旋转中心",
+        "pass": true,
+        "severity": "hard",
+        "detail": "共 48 个袖片-帧组合，袖根原点与肩关节最大偏差 0.0 px，阈值 0.5"
+      },
+      {
+        "id": "wide-sleeve-cover",
+        "title": "宽袖遮住手中配件（walk 第2格 · R 袖 vs 铜铃）",
+        "pass": true,
+        "severity": "hard",
+        "detail": "最大遮盖采样率 100%，阈值 60%；结论：同一姿势跨服装可复用"
+      },
+      {
+        "id": "narrow-sleeve-reveal",
+        "title": "窄袖不遮配件（同一 walk 帧）",
+        "pass": true,
+        "severity": "hard",
+        "detail": "最大遮盖采样率 32%，上限 50%"
+      },
+      {
+        "id": "handoff-contact",
+        "title": "新镜头道具过手接点（handoff 第3格）",
+        "pass": true,
+        "severity": "hard",
+        "detail": "包裹中心到最近交接手中心 1.45 px，阈值 12.0；腕针与手腕重合偏差 0.00 px；cloak 评审状态=confirmed"
+      },
+      {
+        "id": "old-shot-contact",
+        "title": "旧镜头道具接点回归（handoff-old v1）",
+        "pass": true,
+        "severity": "hard",
+        "detail": "旧腕轨下包裹到交接手中心 2.22 px，阈值 12.0"
+      },
+      {
+        "id": "binding-exception-recorded",
+        "title": "记录绑定例外：短袖接点探针引用旧腕位",
+        "pass": true,
+        "severity": "conflict",
+        "detail": "旧探针 [12.0, -44.0] vs 新腕位 [12.27, -53.58]，Δ=9.58 px （容差 6.0）；冲突面板待动画师重绑"
+      },
+      {
+        "id": "asset-fallback",
+        "title": "缺图回退登记（可选贴图缺失 → 矢量纸偶绘制）",
+        "pass": true,
+        "severity": "asset",
+        "detail": "paper-grain:存在；robe-weave:缺失→回退矢量"
+      }
+    ],
+    "pivotRows": [
+      {
+        "costume": "robe-pack-wide",
+        "frame": 0,
+        "piece": "sleeve.L",
+        "pivot": [
+          -26.0,
+          -70.0
+        ],
+        "shoulder": [
+          -26.0,
+          -70.0
+        ],
+        "delta": 0.0
+      },
+      {
+        "costume": "robe-pack-wide",
+        "frame": 0,
+        "piece": "sleeve.R",
+        "pivot": [
+          26.0,
+          -70.0
+        ],
+        "shoulder": [
+          26.0,
+          -70.0
+        ],
+        "delta": 0.0
+      },
+      {
+        "costume": "robe-pack-wide",
+        "frame": 1,
+        "piece": "sleeve.L",
+        "pivot": [
+          -22.43,
+          -73.03
+        ],
+        "shoulder": [
+          -26.0,
+          -70.0
+        ],
+        "delta": 0.0
+      },
+      {
+        "costume": "robe-pack-wide",
+        "frame": 1,
+        "piece": "sleeve.R",
+        "pivot": [
+          29.51,
+          -70.39
+        ],
+        "shoulder": [
+          26.0,
+          -70.0
+        ],
+        "delta": 0.0
+      },
+      {
+        "costume": "robe-pack-wide",
+        "frame": 2,
+        "piece": "sleeve.L",
+        "pivot": [
+          -20.8,
+          -74.22
+        ],
+        "shoulder": [
+          -26.0,
+          -70.0
+        ],
+        "delta": 0.0
+      },
+      {
+        "costume": "robe-pack-wide",
+        "frame": 2,
+        "piece": "sleeve.R",
+        "pivot": [
+          31.06,
+          -70.41
+        ],
+        "shoulder": [
+          26.0,
+          -70.0
+        ],
+        "delta": 0.0
+      },
+      {
+        "costume": "robe-pack-wide",
+        "frame": 3,
+        "piece": "sleeve.L",
+        "pivot": [
+          -22.43,
+          -73.03
+        ],
+        "shoulder": [
+          -26.0,
+          -70.0
+        ],
+        "delta": 0.0
+      },
+      {
+        "costume": "robe-pack-wide",
+        "frame": 3,
+        "piece": "sleeve.R",
+        "pivot": [
+          29.51,
+          -70.39
+        ],
+        "shoulder": [
+          26.0,
+          -70.0
+        ],
+        "delta": 0.0
+      },
+      {
+        "costume": "robe-pack-wide",
+        "frame": 4,
+        "piece": "sleeve.L",
+        "pivot": [
+          -26.0,
+          -70.0
+        ],
+        "shoulder": [
+          -26.0,
+          -70.0
+        ],
+        "delta": 0.0
+      },
+      {
+        "costume": "robe-pack-wide",
+        "frame": 4,
+        "piece": "sleeve.R",
+        "pivot": [
+          26.0,
+          -70.0
+        ],
+        "shoulder": [
+          26.0,
+          -70.0
+        ],
+        "delta": 0.0
+      },
+      {
+        "costume": "robe-pack-wide",
+        "frame": 5,
+        "piece": "sleeve.L",
+        "pivot": [
+          -29.51,
+          -70.39
+        ],
+        "shoulder": [
+          -26.0,
+          -70.0
+        ],
+        "delta": 0.0
+      },
+      {
+        "costume": "robe-pack-wide",
+        "frame": 5,
+        "piece": "sleeve.R",
+        "pivot": [
+          22.43,
+          -73.03
+        ],
+        "shoulder": [
+          26.0,
+          -70.0
+        ],
+        "delta": 0.0
+      },
+      {
+        "costume": "robe-pack-wide",
+        "frame": 6,
+        "piece": "sleeve.L",
+        "pivot": [
+          -31.06,
+          -70.41
+        ],
+        "shoulder": [
+          -26.0,
+          -70.0
+        ],
+        "delta": 0.0
+      },
+      {
+        "costume": "robe-pack-wide",
+        "frame": 6,
+        "piece": "sleeve.R",
+        "pivot": [
+          20.8,
+          -74.22
+        ],
+        "shoulder": [
+          26.0,
+          -70.0
+        ],
+        "delta": 0.0
+      },
+      {
+        "costume": "robe-pack-wide",
+        "frame": 7,
+        "piece": "sleeve.L",
+        "pivot": [
+          -29.51,
+          -70.39
+        ],
+        "shoulder": [
+          -26.0,
+          -70.0
+        ],
+        "delta": 0.0
+      },
+      {
+        "costume": "robe-pack-wide",
+        "frame": 7,
+        "piece": "sleeve.R",
+        "pivot": [
+          22.43,
+          -73.03
+        ],
+        "shoulder": [
+          26.0,
+          -70.0
+        ],
+        "delta": 0.0
+      },
+      {
+        "costume": "robe-pack-narrow",
+        "frame": 0,
+        "piece": "sleeve.L",
+        "pivot": [
+          -26.0,
+          -70.0
+        ],
+        "shoulder": [
+          -26.0,
+          -70.0
+        ],
+        "delta": 0.0
+      },
+      {
+        "costume": "robe-pack-narrow",
+        "frame": 0,
+        "piece": "sleeve.R",
+        "pivot": [
+          26.0,
+          -70.0
+        ],
+        "shoulder": [
+          26.0,
+          -70.0
+        ],
+        "delta": 0.0
+      },
+      {
+        "costume": "robe-pack-narrow",
+        "frame": 1,
+        "piece": "sleeve.L",
+        "pivot": [
+          -22.43,
+          -73.03
+        ],
+        "shoulder": [
+          -26.0,
+          -70.0
+        ],
+        "delta": 0.0
+      },
+      {
+        "costume": "robe-pack-narrow",
+        "frame": 1,
+        "piece": "sleeve.R",
+        "pivot": [
+          29.51,
+          -70.39
+        ],
+        "shoulder": [
+          26.0,
+          -70.0
+        ],
+        "delta": 0.0
+      },
+      {
+        "costume": "robe-pack-narrow",
+        "frame": 2,
+        "piece": "sleeve.L",
+        "pivot": [
+          -20.8,
+          -74.22
+        ],
+        "shoulder": [
+          -26.0,
+          -70.0
+        ],
+        "delta": 0.0
+      },
+      {
+        "costume": "robe-pack-narrow",
+        "frame": 2,
+        "piece": "sleeve.R",
+        "pivot": [
+          31.06,
+          -70.41
+        ],
+        "shoulder": [
+          26.0,
+          -70.0
+        ],
+        "delta": 0.0
+      },
+      {
+        "costume": "robe-pack-narrow",
+        "frame": 3,
+        "piece": "sleeve.L",
+        "pivot": [
+          -22.43,
+          -73.03
+        ],
+        "shoulder": [
+          -26.0,
+          -70.0
+        ],
+        "delta": 0.0
+      },
+      {
+        "costume": "robe-pack-narrow",
+        "frame": 3,
+        "piece": "sleeve.R",
+        "pivot": [
+          29.51,
+          -70.39
+        ],
+        "shoulder": [
+          26.0,
+          -70.0
+        ],
+        "delta": 0.0
+      },
+      {
+        "costume": "robe-pack-narrow",
+        "frame": 4,
+        "piece": "sleeve.L",
+        "pivot": [
+          -26.0,
+          -70.0
+        ],
+        "shoulder": [
+          -26.0,
+          -70.0
+        ],
+        "delta": 0.0
+      },
+      {
+        "costume": "robe-pack-narrow",
+        "frame": 4,
+        "piece": "sleeve.R",
+        "pivot": [
+          26.0,
+          -70.0
+        ],
+        "shoulder": [
+          26.0,
+          -70.0
+        ],
+        "delta": 0.0
+      },
+      {
+        "costume": "robe-pack-narrow",
+        "frame": 5,
+        "piece": "sleeve.L",
+        "pivot": [
+          -29.51,
+          -70.39
+        ],
+        "shoulder": [
+          -26.0,
+          -70.0
+        ],
+        "delta": 0.0
+      },
+      {
+        "costume": "robe-pack-narrow",
+        "frame": 5,
+        "piece": "sleeve.R",
+        "pivot": [
+          22.43,
+          -73.03
+        ],
+        "shoulder": [
+          26.0,
+          -70.0
+        ],
+        "delta": 0.0
+      },
+      {
+        "costume": "robe-pack-narrow",
+        "frame": 6,
+        "piece": "sleeve.L",
+        "pivot": [
+          -31.06,
+          -70.41
+        ],
+        "shoulder": [
+          -26.0,
+          -70.0
+        ],
+        "delta": 0.0
+      },
+      {
+        "costume": "robe-pack-narrow",
+        "frame": 6,
+        "piece": "sleeve.R",
+        "pivot": [
+          20.8,
+          -74.22
+        ],
+        "shoulder": [
+          26.0,
+          -70.0
+        ],
+        "delta": 0.0
+      },
+      {
+        "costume": "robe-pack-narrow",
+        "frame": 7,
+        "piece": "sleeve.L",
+        "pivot": [
+          -29.51,
+          -70.39
+        ],
+        "shoulder": [
+          -26.0,
+          -70.0
+        ],
+        "delta": 0.0
+      },
+      {
+        "costume": "robe-pack-narrow",
+        "frame": 7,
+        "piece": "sleeve.R",
+        "pivot": [
+          22.43,
+          -73.03
+        ],
+        "shoulder": [
+          26.0,
+          -70.0
+        ],
+        "delta": 0.0
+      },
+      {
+        "costume": "tee-short",
+        "frame": 0,
+        "piece": "sleeve.L",
+        "pivot": [
+          -26.0,
+          -70.0
+        ],
+        "shoulder": [
+          -26.0,
+          -70.0
+        ],
+        "delta": 0.0
+      },
+      {
+        "costume": "tee-short",
+        "frame": 0,
+        "piece": "sleeve.R",
+        "pivot": [
+          26.0,
+          -70.0
+        ],
+        "shoulder": [
+          26.0,
+          -70.0
+        ],
+        "delta": 0.0
+      },
+      {
+        "costume": "tee-short",
+        "frame": 1,
+        "piece": "sleeve.L",
+        "pivot": [
+          -22.43,
+          -73.03
+        ],
+        "shoulder": [
+          -26.0,
+          -70.0
+        ],
+        "delta": 0.0
+      },
+      {
+        "costume": "tee-short",
+        "frame": 1,
+        "piece": "sleeve.R",
+        "pivot": [
+          29.51,
+          -70.39
+        ],
+        "shoulder": [
+          26.0,
+          -70.0
+        ],
+        "delta": 0.0
+      },
+      {
+        "costume": "tee-short",
+        "frame": 2,
+        "piece": "sleeve.L",
+        "pivot": [
+          -20.8,
+          -74.22
+        ],
+        "shoulder": [
+          -26.0,
+          -70.0
+        ],
+        "delta": 0.0
+      },
+      {
+        "costume": "tee-short",
+        "frame": 2,
+        "piece": "sleeve.R",
+        "pivot": [
+          31.06,
+          -70.41
+        ],
+        "shoulder": [
+          26.0,
+          -70.0
+        ],
+        "delta": 0.0
+      },
+      {
+        "costume": "tee-short",
+        "frame": 3,
+        "piece": "sleeve.L",
+        "pivot": [
+          -22.43,
+          -73.03
+        ],
+        "shoulder": [
+          -26.0,
+          -70.0
+        ],
+        "delta": 0.0
+      },
+      {
+        "costume": "tee-short",
+        "frame": 3,
+        "piece": "sleeve.R",
+        "pivot": [
+          29.51,
+          -70.39
+        ],
+        "shoulder": [
+          26.0,
+          -70.0
+        ],
+        "delta": 0.0
+      },
+      {
+        "costume": "tee-short",
+        "frame": 4,
+        "piece": "sleeve.L",
+        "pivot": [
+          -26.0,
+          -70.0
+        ],
+        "shoulder": [
+          -26.0,
+          -70.0
+        ],
+        "delta": 0.0
+      },
+      {
+        "costume": "tee-short",
+        "frame": 4,
+        "piece": "sleeve.R",
+        "pivot": [
+          26.0,
+          -70.0
+        ],
+        "shoulder": [
+          26.0,
+          -70.0
+        ],
+        "delta": 0.0
+      },
+      {
+        "costume": "tee-short",
+        "frame": 5,
+        "piece": "sleeve.L",
+        "pivot": [
+          -29.51,
+          -70.39
+        ],
+        "shoulder": [
+          -26.0,
+          -70.0
+        ],
+        "delta": 0.0
+      },
+      {
+        "costume": "tee-short",
+        "frame": 5,
+        "piece": "sleeve.R",
+        "pivot": [
+          22.43,
+          -73.03
+        ],
+        "shoulder": [
+          26.0,
+          -70.0
+        ],
+        "delta": 0.0
+      },
+      {
+        "costume": "tee-short",
+        "frame": 6,
+        "piece": "sleeve.L",
+        "pivot": [
+          -31.06,
+          -70.41
+        ],
+        "shoulder": [
+          -26.0,
+          -70.0
+        ],
+        "delta": 0.0
+      },
+      {
+        "costume": "tee-short",
+        "frame": 6,
+        "piece": "sleeve.R",
+        "pivot": [
+          20.8,
+          -74.22
+        ],
+        "shoulder": [
+          26.0,
+          -70.0
+        ],
+        "delta": 0.0
+      },
+      {
+        "costume": "tee-short",
+        "frame": 7,
+        "piece": "sleeve.L",
+        "pivot": [
+          -29.51,
+          -70.39
+        ],
+        "shoulder": [
+          -26.0,
+          -70.0
+        ],
+        "delta": 0.0
+      },
+      {
+        "costume": "tee-short",
+        "frame": 7,
+        "piece": "sleeve.R",
+        "pivot": [
+          22.43,
+          -73.03
+        ],
+        "shoulder": [
+          26.0,
+          -70.0
+        ],
+        "delta": 0.0
+      }
+    ],
+    "cover": {
+      "wide": 1.0,
+      "narrow": 0.316
+    },
+    "contacts": {
+      "handoffF3": 1.45,
+      "oldF2": 2.22
+    },
+    "jointDeltasWalkSeam": {
+      "pelvis": 0.0,
+      "chest": 0.0,
+      "neck": 0.0,
+      "head": 0.0,
+      "shoulder.L": 0.0,
+      "shoulder.R": 0.0,
+      "elbow.L": 0.0,
+      "elbow.R": 0.0,
+      "wrist.L": 0.0,
+      "wrist.R": 0.0,
+      "handCenter.L": 0.0,
+      "handCenter.R": 0.0,
+      "handTip.L": 0.0,
+      "handTip.R": 0.0,
+      "hip.L": 0.0,
+      "hip.R": 0.0,
+      "knee.L": 0.0,
+      "knee.R": 0.0,
+      "ankle.L": 0.0,
+      "ankle.R": 0.0,
+      "toe.L": 0.0,
+      "toe.R": 0.0,
+      "waist": 0.0
+    },
+    "assets": [
+      {
+        "id": "paper-grain",
+        "path": "assets/paper-grain.svg",
+        "exists": true,
+        "fallback": false
+      },
+      {
+        "id": "robe-weave",
+        "path": "assets/robe-weave.svg",
+        "exists": false,
+        "fallback": true
+      }
+    ],
+    "exceptions": [
+      {
+        "reviewId": "review-tee-handoff",
+        "status": "needs-adjust",
+        "legacyProbe": [
+          12.0,
+          -44.0
+        ],
+        "livePoint": [
+          12.27,
+          -53.58
+        ],
+        "delta": 9.58,
+        "tolerance": 6.0,
+        "exceeded": true,
+        "detail": "腕轨更新为抓握角后，短袖那份的过手接点探针仍指向 revision 1 的旧腕位，需按新动作重绑。"
+      }
+    ]
+  },
+  "matrix": [
+    {
+      "costume": "robe-pack-wide",
+      "action": "walk",
+      "status": "cover-verified",
+      "markers": 6,
+      "crossings": 64,
+      "coverMax": 1.0
+    },
+    {
+      "costume": "robe-pack-wide",
+      "action": "handoff",
+      "status": "geometry-ok",
+      "markers": 7,
+      "crossings": 99,
+      "coverMax": 1.0
+    },
+    {
+      "costume": "robe-pack-wide",
+      "action": "handoff-old",
+      "status": "archived-contact-ok",
+      "markers": 7,
+      "crossings": 100,
+      "coverMax": 1.0
+    },
+    {
+      "costume": "robe-pack-narrow",
+      "action": "walk",
+      "status": "reusable-same-frames",
+      "markers": 7,
+      "crossings": 70,
+      "coverMax": 0.316
+    },
+    {
+      "costume": "robe-pack-narrow",
+      "action": "handoff",
+      "status": "geometry-ok",
+      "markers": 9,
+      "crossings": 119,
+      "coverMax": 0.238
+    },
+    {
+      "costume": "robe-pack-narrow",
+      "action": "handoff-old",
+      "status": "archived-contact-ok",
+      "markers": 9,
+      "crossings": 116,
+      "coverMax": 0.238
+    },
+    {
+      "costume": "cloak-wrist-pin",
+      "action": "walk",
+      "status": "geometry-ok",
+      "markers": 8,
+      "crossings": 26,
+      "coverMax": 0.368
+    },
+    {
+      "costume": "cloak-wrist-pin",
+      "action": "handoff",
+      "status": "confirmed",
+      "markers": 11,
+      "crossings": 50,
+      "coverMax": 0.619
+    },
+    {
+      "costume": "cloak-wrist-pin",
+      "action": "handoff-old",
+      "status": "archived-contact-ok",
+      "markers": 13,
+      "crossings": 52,
+      "coverMax": 0.667
+    },
+    {
+      "costume": "tee-short",
+      "action": "walk",
+      "status": "geometry-ok",
+      "markers": 3,
+      "crossings": 38,
+      "coverMax": 0
+    },
+    {
+      "costume": "tee-short",
+      "action": "handoff",
+      "status": "needs-adjust",
+      "markers": 4,
+      "crossings": 40,
+      "coverMax": 0
+    },
+    {
+      "costume": "tee-short",
+      "action": "handoff-old",
+      "status": "archived-contact-ok",
+      "markers": 3,
+      "crossings": 40,
+      "coverMax": 0
+    }
+  ],
+  "panels": {
+    "robe-pack-wide:walk:2": {
+      "costume": "robe-pack-wide",
+      "action": "walk",
+      "frame": 2,
+      "markerCount": 6,
+      "markers": [
+        {
+          "type": "pivot",
+          "piece": "sleeve.L",
+          "target": "shoulder.L",
+          "point": [
+            -20.8,
+            -74.22
+          ],
+          "ratio": null,
+          "delta": null
+        },
+        {
+          "type": "anchor",
+          "piece": "robe-bodice",
+          "target": "chest",
+          "point": [
+            5.13,
+            -72.31
+          ],
+          "ratio": null,
+          "delta": null
+        },
+        {
+          "type": "pivot",
+          "piece": "sleeve.R",
+          "target": "shoulder.R",
+          "point": [
+            31.06,
+            -70.41
+          ],
+          "ratio": null,
+          "delta": null
+        },
+        {
+          "type": "anchor",
+          "piece": "robe-front-panel",
+          "target": "waist",
+          "point": [
+            1.03,
+            -16.46
+          ],
+          "ratio": null,
+          "delta": null
+        },
+        {
+          "type": "anchor",
+          "piece": "robe-skirt",
+          "target": "pelvis",
+          "point": [
+            0.0,
+            -2.5
+          ],
+          "ratio": null,
+          "delta": null
+        },
+        {
+          "type": "cover",
+          "piece": "sleeve.R",
+          "target": "prop.bell",
+          "point": [
+            49.83,
+            -1.25
+          ],
+          "ratio": 1.0,
+          "delta": null
+        }
+      ],
+      "coverEvents": [
+        {
+          "pieceId": "sleeve.R",
+          "costumeId": "robe-pack-wide",
+          "band": "sleeve-prop",
+          "propId": "bell",
+          "ratio": 1.0,
+          "point": [
+            49.83,
+            -1.25
+          ],
+          "insideCount": 19,
+          "sampleCount": 19,
+          "depth": 19.89
+        }
+      ],
+      "crossingCount": 64,
+      "exceptions": [],
+      "cueActive": false
+    },
+    "robe-pack-narrow:walk:2": {
+      "costume": "robe-pack-narrow",
+      "action": "walk",
+      "frame": 2,
+      "markerCount": 7,
+      "markers": [
+        {
+          "type": "pivot",
+          "piece": "sleeve.L",
+          "target": "shoulder.L",
+          "point": [
+            -20.8,
+            -74.22
+          ],
+          "ratio": null,
+          "delta": null
+        },
+        {
+          "type": "anchor",
+          "piece": "robe-bodice",
+          "target": "chest",
+          "point": [
+            5.13,
+            -72.31
+          ],
+          "ratio": null,
+          "delta": null
+        },
+        {
+          "type": "pivot",
+          "piece": "sleeve.R",
+          "target": "shoulder.R",
+          "point": [
+            31.06,
+            -70.41
+          ],
+          "ratio": null,
+          "delta": null
+        },
+        {
+          "type": "anchor",
+          "piece": "robe-front-panel",
+          "target": "waist",
+          "point": [
+            1.03,
+            -16.46
+          ],
+          "ratio": null,
+          "delta": null
+        },
+        {
+          "type": "crossing",
+          "piece": "sleeve.R",
+          "target": null,
+          "point": [
+            54.49,
+            -8.91
+          ],
+          "ratio": null,
+          "delta": null
+        },
+        {
+          "type": "crossing",
+          "piece": "sleeve.R",
+          "target": null,
+          "point": [
+            41.18,
+            -3.18
+          ],
+          "ratio": null,
+          "delta": null
+        },
+        {
+          "type": "anchor",
+          "piece": "robe-skirt",
+          "target": "pelvis",
+          "point": [
+            0.0,
+            -2.5
+          ],
+          "ratio": null,
+          "delta": null
+        }
+      ],
+      "coverEvents": [
+        {
+          "pieceId": "sleeve.R",
+          "costumeId": "robe-pack-narrow",
+          "band": "sleeve-prop",
+          "propId": "bell",
+          "ratio": 0.316,
+          "point": [
+            49.83,
+            -1.25
+          ],
+          "insideCount": 6,
+          "sampleCount": 19,
+          "depth": 0.0
+        }
+      ],
+      "crossingCount": 70,
+      "exceptions": [],
+      "cueActive": false
+    },
+    "cloak-wrist-pin:handoff:3": {
+      "costume": "cloak-wrist-pin",
+      "action": "handoff",
+      "frame": 3,
+      "markerCount": 11,
+      "markers": [
+        {
+          "type": "crossing",
+          "piece": "cloak-body",
+          "target": null,
+          "point": [
+            -10.85,
+            -59.97
+          ],
+          "ratio": null,
+          "delta": null
+        },
+        {
+          "type": "crossing",
+          "piece": "pin.R",
+          "target": null,
+          "point": [
+            14.97,
+            -58.22
+          ],
+          "ratio": null,
+          "delta": null
+        },
+        {
+          "type": "crossing",
+          "piece": "cloak-body",
+          "target": null,
+          "point": [
+            14.87,
+            -55.2
+          ],
+          "ratio": null,
+          "delta": null
+        },
+        {
+          "type": "anchor",
+          "piece": "cloak-body",
+          "target": "wrist.L",
+          "point": [
+            -3.72,
+            -54.1
+          ],
+          "ratio": null,
+          "delta": null
+        },
+        {
+          "type": "anchor",
+          "piece": "pin.L",
+          "target": "wrist.L",
+          "point": [
+            -3.72,
+            -54.1
+          ],
+          "ratio": null,
+          "delta": null
+        },
+        {
+          "type": "anchor",
+          "piece": "cloak-body",
+          "target": "wrist.R",
+          "point": [
+            12.27,
+            -53.58
+          ],
+          "ratio": null,
+          "delta": null
+        },
+        {
+          "type": "anchor",
+          "piece": "pin.R",
+          "target": "wrist.R",
+          "point": [
+            12.27,
+            -53.58
+          ],
+          "ratio": null,
+          "delta": null
+        },
+        {
+          "type": "cover",
+          "piece": "cloak-body",
+          "target": "prop.parcel",
+          "point": [
+            1.79,
+            -53.37
+          ],
+          "ratio": 0.619,
+          "delta": null
+        },
+        {
+          "type": "crossing",
+          "piece": "pin.R",
+          "target": null,
+          "point": [
+            14.64,
+            -48.77
+          ],
+          "ratio": null,
+          "delta": null
+        },
+        {
+          "type": "crossing",
+          "piece": "cloak-body",
+          "target": null,
+          "point": [
+            14.2,
+            -45.85
+          ],
+          "ratio": null,
+          "delta": null
+        },
+        {
+          "type": "crossing",
+          "piece": "cloak-body",
+          "target": null,
+          "point": [
+            -7.28,
+            -44.18
+          ],
+          "ratio": null,
+          "delta": null
+        }
+      ],
+      "coverEvents": [
+        {
+          "pieceId": "cloak-body",
+          "costumeId": "cloak-wrist-pin",
+          "band": "cloak-prop",
+          "propId": "parcel",
+          "ratio": 0.619,
+          "point": [
+            1.79,
+            -53.37
+          ],
+          "insideCount": 13,
+          "sampleCount": 21,
+          "depth": 5.57
+        }
+      ],
+      "crossingCount": 50,
+      "exceptions": [],
+      "cueActive": false
+    },
+    "robe-pack-wide:handoff:3": {
+      "costume": "robe-pack-wide",
+      "action": "handoff",
+      "frame": 3,
+      "markerCount": 7,
+      "markers": [
+        {
+          "type": "pivot",
+          "piece": "sleeve.L",
+          "target": "shoulder.L",
+          "point": [
+            -21.05,
+            -73.64
+          ],
+          "ratio": null,
+          "delta": null
+        },
+        {
+          "type": "anchor",
+          "piece": "robe-bodice",
+          "target": "chest",
+          "point": [
+            4.88,
+            -71.83
+          ],
+          "ratio": null,
+          "delta": null
+        },
+        {
+          "type": "pivot",
+          "piece": "sleeve.R",
+          "target": "shoulder.R",
+          "point": [
+            30.82,
+            -70.02
+          ],
+          "ratio": null,
+          "delta": null
+        },
+        {
+          "type": "cover",
+          "piece": "sleeve.L",
+          "target": "prop.parcel",
+          "point": [
+            1.79,
+            -53.37
+          ],
+          "ratio": 1.0,
+          "delta": null
+        },
+        {
+          "type": "cover",
+          "piece": "sleeve.R",
+          "target": "prop.parcel",
+          "point": [
+            1.79,
+            -53.37
+          ],
+          "ratio": 1.0,
+          "delta": null
+        },
+        {
+          "type": "anchor",
+          "piece": "robe-front-panel",
+          "target": "waist",
+          "point": [
+            0.98,
+            -15.97
+          ],
+          "ratio": null,
+          "delta": null
+        },
+        {
+          "type": "anchor",
+          "piece": "robe-skirt",
+          "target": "pelvis",
+          "point": [
+            0.0,
+            -2.0
+          ],
+          "ratio": null,
+          "delta": null
+        }
+      ],
+      "coverEvents": [
+        {
+          "pieceId": "sleeve.L",
+          "costumeId": "robe-pack-wide",
+          "band": "sleeve-prop",
+          "propId": "parcel",
+          "ratio": 1.0,
+          "point": [
+            1.79,
+            -53.37
+          ],
+          "insideCount": 21,
+          "sampleCount": 21,
+          "depth": 18.72
+        },
+        {
+          "pieceId": "sleeve.R",
+          "costumeId": "robe-pack-wide",
+          "band": "sleeve-prop",
+          "propId": "parcel",
+          "ratio": 1.0,
+          "point": [
+            1.79,
+            -53.37
+          ],
+          "insideCount": 21,
+          "sampleCount": 21,
+          "depth": 18.98
+        }
+      ],
+      "crossingCount": 99,
+      "exceptions": [],
+      "cueActive": true
+    },
+    "cloak-wrist-pin:handoff-old:2": {
+      "costume": "cloak-wrist-pin",
+      "action": "handoff-old",
+      "frame": 2,
+      "markerCount": 13,
+      "markers": [
+        {
+          "type": "crossing",
+          "piece": "cloak-body",
+          "target": null,
+          "point": [
+            -10.78,
+            -60.94
+          ],
+          "ratio": null,
+          "delta": null
+        },
+        {
+          "type": "crossing",
+          "piece": "cloak-body",
+          "target": null,
+          "point": [
+            16.5,
+            -57.23
+          ],
+          "ratio": null,
+          "delta": null
+        },
+        {
+          "type": "cover",
+          "piece": "cloak-body",
+          "target": "prop.parcel",
+          "point": [
+            2.02,
+            -57.06
+          ],
+          "ratio": 0.667,
+          "delta": null
+        },
+        {
+          "type": "crossing",
+          "piece": "pin.R",
+          "target": null,
+          "point": [
+            15.59,
+            -54.49
+          ],
+          "ratio": null,
+          "delta": null
+        },
+        {
+          "type": "anchor",
+          "piece": "cloak-body",
+          "target": "wrist.L",
+          "point": [
+            -1.74,
+            -54.03
+          ],
+          "ratio": null,
+          "delta": null
+        },
+        {
+          "type": "anchor",
+          "piece": "pin.L",
+          "target": "wrist.L",
+          "point": [
+            -1.74,
+            -54.03
+          ],
+          "ratio": null,
+          "delta": null
+        },
+        {
+          "type": "anchor",
+          "piece": "cloak-body",
+          "target": "wrist.R",
+          "point": [
+            10.28,
+            -53.64
+          ],
+          "ratio": null,
+          "delta": null
+        },
+        {
+          "type": "anchor",
+          "piece": "pin.R",
+          "target": "wrist.R",
+          "point": [
+            10.28,
+            -53.64
+          ],
+          "ratio": null,
+          "delta": null
+        },
+        {
+          "type": "crossing",
+          "piece": "pin.L",
+          "target": null,
+          "point": [
+            -5.97,
+            -50.74
+          ],
+          "ratio": null,
+          "delta": null
+        },
+        {
+          "type": "crossing",
+          "piece": "cloak-body",
+          "target": null,
+          "point": [
+            -3.5,
+            -49.29
+          ],
+          "ratio": null,
+          "delta": null
+        },
+        {
+          "type": "crossing",
+          "piece": "pin.L",
+          "target": null,
+          "point": [
+            -2.44,
+            -48.67
+          ],
+          "ratio": null,
+          "delta": null
+        },
+        {
+          "type": "crossing",
+          "piece": "pin.R",
+          "target": null,
+          "point": [
+            12.12,
+            -48.58
+          ],
+          "ratio": null,
+          "delta": null
+        },
+        {
+          "type": "crossing",
+          "piece": "cloak-body",
+          "target": null,
+          "point": [
+            11.77,
+            -47.99
+          ],
+          "ratio": null,
+          "delta": null
+        }
+      ],
+      "coverEvents": [
+        {
+          "pieceId": "cloak-body",
+          "costumeId": "cloak-wrist-pin",
+          "band": "cloak-prop",
+          "propId": "parcel",
+          "ratio": 0.667,
+          "point": [
+            2.02,
+            -57.06
+          ],
+          "insideCount": 14,
+          "sampleCount": 21,
+          "depth": 4.83
+        }
+      ],
+      "crossingCount": 52,
+      "exceptions": [],
+      "cueActive": false
+    }
+  }
+}

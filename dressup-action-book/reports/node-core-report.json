@@ -1,0 +1,202 @@
+{
+  "generatedAt": "2026-12-06T06:25:24.982Z",
+  "cover": {
+    "wide": 1,
+    "narrow": 0.316
+  },
+  "contacts": {
+    "handoffF3": 1.45,
+    "oldF2": 2.22
+  },
+  "checkResults": [
+    {
+      "id": "gait-loop-align",
+      "pass": true,
+      "severity": "hard"
+    },
+    {
+      "id": "shoulder-pivot-recheck",
+      "pass": true,
+      "severity": "hard"
+    },
+    {
+      "id": "wide-sleeve-cover",
+      "pass": true,
+      "severity": "hard"
+    },
+    {
+      "id": "narrow-sleeve-reveal",
+      "pass": true,
+      "severity": "hard"
+    },
+    {
+      "id": "handoff-contact",
+      "pass": true,
+      "severity": "hard"
+    },
+    {
+      "id": "old-shot-contact",
+      "pass": true,
+      "severity": "hard"
+    },
+    {
+      "id": "binding-exception-recorded",
+      "pass": true,
+      "severity": "conflict"
+    },
+    {
+      "id": "asset-fallback",
+      "pass": true,
+      "severity": "asset"
+    }
+  ],
+  "matrix": [
+    {
+      "costume": "robe-pack-wide",
+      "action": "walk",
+      "status": "cover-verified",
+      "markers": 6,
+      "crossings": 74,
+      "coverMax": 1
+    },
+    {
+      "costume": "robe-pack-wide",
+      "action": "handoff",
+      "status": "geometry-ok",
+      "markers": 7,
+      "crossings": 116,
+      "coverMax": 1
+    },
+    {
+      "costume": "robe-pack-wide",
+      "action": "handoff-old",
+      "status": "archived-contact-ok",
+      "markers": 11,
+      "crossings": 141,
+      "coverMax": 1
+    },
+    {
+      "costume": "robe-pack-narrow",
+      "action": "walk",
+      "status": "reusable-same-frames",
+      "markers": 7,
+      "crossings": 80,
+      "coverMax": 0.316
+    },
+    {
+      "costume": "robe-pack-narrow",
+      "action": "handoff",
+      "status": "geometry-ok",
+      "markers": 9,
+      "crossings": 136,
+      "coverMax": 0.238
+    },
+    {
+      "costume": "robe-pack-narrow",
+      "action": "handoff-old",
+      "status": "archived-contact-ok",
+      "markers": 13,
+      "crossings": 157,
+      "coverMax": 0.238
+    },
+    {
+      "costume": "cloak-wrist-pin",
+      "action": "walk",
+      "status": "geometry-ok",
+      "markers": 12,
+      "crossings": 39,
+      "coverMax": 0.368
+    },
+    {
+      "costume": "cloak-wrist-pin",
+      "action": "handoff",
+      "status": "confirmed",
+      "markers": 15,
+      "crossings": 69,
+      "coverMax": 0.619
+    },
+    {
+      "costume": "cloak-wrist-pin",
+      "action": "handoff-old",
+      "status": "archived-contact-ok",
+      "markers": 13,
+      "crossings": 71,
+      "coverMax": 0.667
+    },
+    {
+      "costume": "tee-short",
+      "action": "walk",
+      "status": "geometry-ok",
+      "markers": 3,
+      "crossings": 44,
+      "coverMax": 0
+    },
+    {
+      "costume": "tee-short",
+      "action": "handoff",
+      "status": "needs-adjust",
+      "markers": 4,
+      "crossings": 50,
+      "coverMax": 0
+    },
+    {
+      "costume": "tee-short",
+      "action": "handoff-old",
+      "status": "archived-contact-ok",
+      "markers": 7,
+      "crossings": 66,
+      "coverMax": 0
+    }
+  ],
+  "compare": {
+    "coverRatioA": 1,
+    "coverRatioB": 0.421,
+    "markerCountA": 6,
+    "markerCountB": 9,
+    "markerChanges": [
+      {
+        "type": "cover",
+        "piece": "sleeve.R",
+        "removed": [
+          49.83,
+          -1.25
+        ]
+      },
+      {
+        "type": "crossing",
+        "piece": "sleeve.R",
+        "added": [
+          52.75,
+          -9.62
+        ]
+      },
+      {
+        "type": "crossing",
+        "piece": "sleeve.R",
+        "added": [
+          41.79,
+          -5.05
+        ]
+      },
+      {
+        "type": "crossing",
+        "piece": "sleeve.R",
+        "added": [
+          56.93,
+          4.19
+        ]
+      },
+      {
+        "type": "crossing",
+        "piece": "sleeve.R",
+        "added": [
+          48.73,
+          7.61
+        ]
+      }
+    ],
+    "coverFlips": true
+  },
+  "inspectorRowCount": 8,
+  "failedAssertions": 0
+}
